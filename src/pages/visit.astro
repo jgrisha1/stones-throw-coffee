@@ -25,11 +25,62 @@ const upcomingEvents = (await getCollection('events', ({ data }) => !data.draft 
   .slice(0, 3);
 const fmtShortDate = (d: Date) =>
   d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'America/New_York' });
+
+// Plain-language answers, built only from facts already published on this site.
+// Shown on the page AND emitted as FAQPage structured data, so keep them identical.
+const faqs = [
+  {
+    q: 'Where is Stone’s Throw Coffee?',
+    a: 'We are at 3615 Chapman Highway, Suite A, in South Knoxville, Tennessee, in the former South Press space. We are in a strip mall on Chapman Highway.',
+  },
+  {
+    q: 'What are your hours?',
+    a: 'We are open 8 AM to 6 PM every day except Tuesday, when we are closed.',
+  },
+  {
+    q: 'Is Stone’s Throw Coffee wheelchair accessible?',
+    a: 'Yes. Our space is fully ADA compliant. Most of our seating is wheelchair accessible and size inclusive, our parking lot is handicap accessible, and we have a Sensory Room for anyone who needs a calmer space during their visit.',
+  },
+  {
+    q: 'Can I order in ASL or Spanish?',
+    a: 'Yes. Every member of our staff is trained to take orders in ASL and Spanish.',
+  },
+  {
+    q: 'Is Stone’s Throw Coffee sober-friendly and LGBTQ+ friendly?',
+    a: 'Yes to both. We are a queer-owned, queer-centered coffee shop and community space, and we host sober social events. Our Values page explains what we stand for.',
+  },
+  {
+    q: 'What kinds of events do you host?',
+    a: 'We host Dungeons & Dragons, tarot readings, book clubs, ASL coffee chats, craft nights, workshops, and other community gatherings. The Events page lists everything coming up.',
+  },
+  {
+    q: 'How can I pay?',
+    a: 'We take cash, card, and tap to pay.',
+  },
+  {
+    q: 'Is there parking?',
+    a: 'Yes. Our parking is strip-mall style. The lot is handicap accessible, and there is overflow parking when the main spaces are full.',
+  },
+  {
+    q: 'Do you have a phone number?',
+    a: 'We do not have a phone line. Email or a message on Instagram or Facebook is the best way to reach us.',
+  },
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 ---
 
 <Base
   title="Visit Stone's Throw Coffee | South Knoxville"
   description="Visit Stone's Throw Coffee at 3615 Chapman Hwy, Ste A in South Knoxville, the former South Press space. Address, hours, directions, and accessibility."
+  jsonLd={[faqSchema]}
 >
   <section class="section">
     <div class="wrap">
@@ -174,6 +225,18 @@ const fmtShortDate = (d: Date) =>
         </p>
       )}
 
+      <h2>Quick answers</h2>
+      <div class="faq">
+        {
+          faqs.map((f) => (
+            <div class="faq__item">
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))
+        }
+      </div>
+
       <h2>While you&rsquo;re in the neighborhood</h2>
       <p>
         South Knoxville is worth the wander. Here are a few places nearby, each linked to its own
@@ -234,6 +297,20 @@ const fmtShortDate = (d: Date) =>
     margin-top: 0.5rem;
     color: var(--ink-soft);
     font-size: 0.95rem;
+  }
+  .faq {
+    margin: var(--space-2) 0 var(--space-3);
+  }
+  .faq__item {
+    padding: 0.5rem 0 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .faq__item h3 {
+    margin: 0.25rem 0 0.25rem;
+    font-size: 1.1rem;
+  }
+  .faq__item p {
+    margin: 0;
   }
   .nearby-list {
     list-style: none;
