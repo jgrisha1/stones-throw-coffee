@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import EmailSignup from '../../components/EmailSignup.astro';
 import CommunityEventCard from '../../components/CommunityEventCard.astro';
 import { COMMUNITY_EVENTS } from '../../data/community-events';
+import { holidayClosingNote } from '../../config';
 
 // how many community cards show before the "See more" fold
 const AROUND_VISIBLE = 3;
@@ -59,6 +60,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/,'');
         workshops, craft nights, vendor markets, study nights, community meetups, author readings,
         poetry, and sober-friendly gatherings.
       </p>
+      {holidayClosingNote() && <p><strong>{holidayClosingNote()}</strong></p>}
       <p>
         We also feature local creators year-round. See the artists, authors, and makers on our
         <a href={`${base}/art-and-authors/`}>Local Art &amp; Makers</a> page, or
@@ -196,26 +198,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/,'');
                 <strong>Poetics of Place: Writing at the Intersection of Queerness &amp; Nature</strong>
               </p>
               <p>A writing workshop hosted by Jaq Hackworthy.</p>
-            </div>
-          </li>
-          <li class="host-card host-card--wide">
-            <div class="host-card__body">
-              <p class="host-card__title">
-                <strong>Anxious Girls Book Club Christmas Party</strong>
-              </p>
-              <p>
-                Sunday, December 13, in the evening at Stone&rsquo;s Throw. Anxious Girls Book Club
-                is hosting a holiday party with a craft, games, and a book basket exchange. It&rsquo;s
-                open to everyone, not just club members. Wear your ugliest sweater. The start time
-                is to be announced; RSVP through their Instagram bio.
-              </p>
-              <p>
-                <a
-                  class="tap-link"
-                  href="https://www.instagram.com/anxiousgirlsbookclub/"
-                  target="_blank"
-                  rel="noopener noreferrer">Anxious Girls Book Club on Instagram<span class="visually-hidden"> (opens in a new tab)</span></a>
-              </p>
             </div>
           </li>
         </ul>

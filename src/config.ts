@@ -209,10 +209,16 @@ export const hoursSummary = (): string => {
   return closedDays.length ? `${span}, closed ${closedDays.map((d) => `${d}s`).join(' and ')}` : `${span} daily`;
 };
 
+/** Holiday closing notice, shown with the hours until the shop reopens. Remove after Dec 26, 2026. */
+export const holidayClosingNote = (): string =>
+  new Date() < new Date('2026-12-26T00:00:00-05:00')
+    ? 'Holiday closing: December 19 to December 25. We reopen December 26.'
+    : '';
+
 /** One shared note shown wherever hours appear, so hours never read as "open now" before opening.
  *  Empty once the shop is open (callers hide it). */
 export const hoursNote = (): string => {
-  if (isOpen()) return '';
+  if (isOpen()) return holidayClosingNote();
   if (!has(BUSINESS.openingDate)) return 'Starting opening day. Date coming soon.';
   return `Starting ${openingFmt({ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}.`;
 };
