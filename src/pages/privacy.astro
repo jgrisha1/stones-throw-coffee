@@ -37,8 +37,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
       <h2>Who we are</h2>
       <p>
-        This policy covers this website. {BUSINESS.name} is a coffee shop and community arts space
-        {has(fullAddress()) && <>at {fullAddress()}</>}. If you have any questions about it, email us
+        This policy covers this website. {BUSINESS.name} is a coffee shop and community arts space{has(fullAddress()) && <>{' '}at {fullAddress()}</>}. If you have any questions about it, email us
         at <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>.
       </p>
 
