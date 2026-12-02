@@ -26,15 +26,6 @@ export interface CommunityEvent {
 
 export const COMMUNITY_EVENTS: CommunityEvent[] = [
   {
-    title: 'Film Fest Knox',
-    when: 'November 12 to 15, 2026',
-    blurb: 'Four days of films at Knoxville’s annual film festival.',
-    url: 'https://www.filmfestknox.com/',
-    linkLabel: 'FilmFestKnox.com',
-    start: '2026-11-12T00:00:00-05:00',
-    end: '2026-11-15T23:59:00-05:00',
-  },
-  {
     title: 'Sunsphere Sessions',
     when: 'Friday, November 20, 6 to 7 PM',
     where: 'Sunsphere Welcome Center',
@@ -118,6 +109,16 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
     linkLabel: 'VisitKnoxville.com/TourDeLights',
     start: '2026-12-12T15:30:00-05:00',
     end: '2026-12-12T19:30:00-05:00',
+  },
+  {
+    title: 'Downtown Knoxville Peppermint Trail',
+    when: 'November 27, 2026 to January 3, 2027',
+    where: 'Downtown Knoxville',
+    blurb: 'A trail of peppermint treats and holiday finds at cafes, shops, and restaurants downtown.',
+    url: 'https://www.visitknoxville.com/event/downtown-knoxville-peppermint-trail/36435/',
+    linkLabel: 'Visit Knoxville',
+    start: '2026-11-27T00:00:00-05:00',
+    end: '2027-01-03T23:59:00-05:00',
   },
   {
     title: 'Sunset at the Sunsphere',
