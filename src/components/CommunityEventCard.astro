@@ -5,6 +5,8 @@ interface Props {
   event: CommunityEvent;
 }
 const { event: e } = Astro.props;
+// Fail the build rather than publish a non-web link (e.g. javascript:).
+if (!/^https?:\/\//i.test(e.url)) throw new Error(`Community event "${e.title}" has a non-http(s) URL`);
 ---
 
 <li>

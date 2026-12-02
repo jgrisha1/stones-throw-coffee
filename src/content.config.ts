@@ -1,6 +1,12 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+/** Links must be http(s). Plain z.string().url() also accepts javascript: and data: URLs. */
+const webUrl = z
+  .string()
+  .url()
+  .refine((u) => /^https?:\/\//i.test(u), { message: 'URL must start with http:// or https://' });
+
 /**
  * Events: one markdown file per event in src/content/events/.
  * Copy _TEMPLATE.md to start a new one. Files starting with _ are ignored,
@@ -27,11 +33,11 @@ const events = defineCollection({
         z.object({
           name: z.string(),
           bio: z.string().optional(),
-          url: z.string().url().optional(),
+          url: webUrl.optional(),
         })
       )
       .default([]),
-    rsvpUrl: z.string().url().optional(),
+    rsvpUrl: webUrl.optional(),
     /** Share image in /public, e.g. /images/events/open-mic-july.jpg */
     image: z.string().optional(),
     draft: z.boolean().default(false),

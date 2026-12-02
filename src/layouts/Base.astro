@@ -206,7 +206,7 @@ const schemaBlocks = [localBusiness, ...breadcrumbSchema, ...jsonLd];
 
     {
       schemaBlocks.map((block) => (
-        <script is:inline type="application/ld+json" set:html={JSON.stringify(block)} />
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(block).replace(/</g, '\\u003c')} />
       ))
     }
     {
