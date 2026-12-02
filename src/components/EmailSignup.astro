@@ -1,9 +1,11 @@
 ---
-import { BUSINESS, has } from '../config';
+import { BUSINESS, has, isOpen } from '../config';
 
 interface Props {
   heading?: string;
 }
+
+const open = isOpen();
 
 const { heading = 'Stay in the loop' } = Astro.props;
 const ready = has(BUSINESS.newsletterAction);
@@ -29,7 +31,7 @@ const onUpdates = Astro.url.pathname.replace(/\/?$/, '/') === `${base}/updates/`
     <h2 id="signup-heading" style="margin-top:0;">{heading}</h2>
     <p>
       Get event announcements, menu specials, and local artist features. No spam, no selling your
-      info. Just what&rsquo;s happening as we build the shop.
+      info. Just what&rsquo;s happening{open ? '.' : ' as we build the shop.'}
     </p>
     {
       ready ? (

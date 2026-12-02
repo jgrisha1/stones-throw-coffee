@@ -9,8 +9,9 @@
  * an inline "Thanks!" without leaving the page. Only rendered when a newsletter
  * endpoint is configured.
  */
-import { BUSINESS, has } from '../config';
+import { BUSINESS, has, isOpen } from '../config';
 const ready = has(BUSINESS.newsletterAction);
+const open = isOpen();
 ---
 
 {
@@ -31,9 +32,9 @@ const ready = has(BUSINESS.newsletterAction);
           </svg>
         </button>
         <p class="np-eyebrow">Stone&rsquo;s Throw Coffee</p>
-        <h2 id="np-title" class="np-title">Be first through the doors</h2>
+        <h2 id="np-title" class="np-title">{open ? 'Never miss an event' : 'Be first through the doors'}</h2>
         <p id="np-desc" class="np-desc">
-          Get opening news, menu specials, and event announcements as we build the shop.
+          {open ? 'Get event announcements and menu specials.' : 'Get opening news, menu specials, and event announcements as we build the shop.'}{' '}
           No spam, no selling your info. Just what&rsquo;s happening.
         </p>
         <form class="np-form" id="np-form" action={BUSINESS.newsletterAction} method="post">

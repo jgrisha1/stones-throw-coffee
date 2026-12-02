@@ -77,8 +77,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/,'');
         <p class="eyebrow cs-eyebrow">{open ? 'Now open in South Knoxville' : openShort ? `Opening ${openShort} in South Knoxville` : 'Coming Soon to South Knoxville'}</p>
         <h1 class="cs-h1">Stone&rsquo;s Throw Coffee</h1>
         <p class="cs-body">
-          A queer-owned coffee shop and community arts space {open ? 'in' : openWeekday ? `opening ${openWeekday}` : 'opening soon'} in South Knoxville.
-          We&rsquo;re building a sober-friendly gathering place for good coffee, local art, author
+          A queer-owned coffee shop and community arts space{open ? '' : openWeekday ? ` opening ${openWeekday}` : ' opening soon'} in South Knoxville.{' '}
+          {open ? 'We’re' : 'We’re building'} a sober-friendly gathering place for good coffee, local art, author
           readings, acoustic music, mutual aid, and community care.
         </p>
         <p class="cs-tagline">Just a Stone&rsquo;s Throw away.</p>
@@ -115,7 +115,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/,'');
   <div class="opening-strip">
     <p class="opening-strip__msg">
       {open ? hoursLine ? `We're open ${hoursLine}. ` : '' : openWeekday ? `We open ${openWeekday}. ` : ''}
-      We&rsquo;ve found our home at 3615 Chapman Highway, Suite A, the former South Press space. Follow
+      {open ? 'You can find us' : 'We’ve found our home'} at 3615 Chapman Highway, Suite A, the former South Press space. Follow
       along for menu and event announcements.
     </p>
     <p class="opening-strip__links">
