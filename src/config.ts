@@ -212,7 +212,7 @@ export const hoursSummary = (): string => {
 /** Holiday closing notice, shown with the hours until the shop reopens. Remove after Dec 26, 2026. */
 export const holidayClosingNote = (): string =>
   new Date() < new Date('2026-12-26T00:00:00-05:00')
-    ? 'Holiday closing: December 19 to December 25. We reopen December 26.'
+    ? 'Holiday closing: December 20 to December 25. We reopen December 26.'
     : '';
 
 /** One shared note shown wherever hours appear, so hours never read as "open now" before opening.
