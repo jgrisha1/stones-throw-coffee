@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import EmailSignup from '../components/EmailSignup.astro';
-import { MENU, FLAVORS, TEAS, formatPrice } from '../data/menu';
+import { MENU, FLAVORS, TEAS, HOLIDAY_SPECIALS, formatPrice } from '../data/menu';
 import { PARTNERS, PEOPLE, showPersonalNames } from '../data/partners';
 import { isOpen } from '../config';
 
@@ -50,6 +50,23 @@ const base = import.meta.env.BASE_URL.replace(/\/$/,'');
         with any drink, and whole milk, half and half, soy, oat, and almond milk are always
         available.
       </p>
+
+      {
+        HOLIDAY_SPECIALS.length > 0 && (
+          <div class="menu-section">
+            <h2 id="holiday-specials">Holiday Specials</h2>
+            <p class="menu-section__note">Limited-time drinks from our specials board.</p>
+            <ul style="list-style:none; padding:0; margin:0;">
+              {HOLIDAY_SPECIALS.map((drink) => (
+                <li class="menu-item" style="flex-wrap: wrap;">
+                  <span class="menu-item__name">{drink.name}</span>
+                  <p class="menu-item__desc">{drink.flavors}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
 
       {
         MENU.map((section) => (

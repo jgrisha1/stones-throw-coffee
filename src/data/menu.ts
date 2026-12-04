@@ -158,5 +158,16 @@ export const TEAS: { name: string; notes?: string }[] = [
   ];
 
 
+/**
+ * Seasonal drinks from the shop's specials board (posted December 3, 2026).
+ * No prices were posted. Empty this list when the board changes and the
+ * section disappears from the Menu page.
+ */
+export const HOLIDAY_SPECIALS: { name: string; flavors: string }[] = [
+  { name: 'The Yule', flavors: 'Chocolate, orange, and vanilla.' },
+  { name: 'The Krampus', flavors: 'Apple, chai, caramel, and cayenne.' },
+  { name: 'The Skellington', flavors: 'Chocolate, white chocolate, and peppermint.' },
+];
+
 export const formatPrice = (p: Price) =>
     `${p.label ? `${p.label} ` : ''}$${p.amount.toFixed(2).replace(/\.00$/, '')}`;
