@@ -26,16 +26,6 @@ export interface CommunityEvent {
 
 export const COMMUNITY_EVENTS: CommunityEvent[] = [
   {
-    title: 'Sunsphere Sessions',
-    when: 'Friday, November 20, 6 to 7 PM',
-    where: 'Sunsphere Welcome Center',
-    blurb: 'Free live music in the Sunsphere. This is the final session of 2026.',
-    url: 'https://www.visitknoxville.com/events/',
-    linkLabel: 'Visit Knoxville calendar',
-    start: '2026-11-20T18:00:00-05:00',
-    end: '2026-11-20T19:00:00-05:00',
-  },
-  {
     title: 'Fantasy of Trees',
     when: 'November 25 to 29, 2026 (hours vary by day)',
     where: 'Knoxville Convention Center',
