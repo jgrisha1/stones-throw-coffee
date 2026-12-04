@@ -13,5 +13,10 @@ Anxious Girls Book Club is hosting a Christmas party at Stone&rsquo;s Throw, wit
 and a book basket exchange. It&rsquo;s open to everyone, not just club members, and you&rsquo;re
 invited to wear your ugliest sweater.
 
+The club is asking everyone to read Abby Jimenez&rsquo;s *A Married Little Christmas*. It isn&rsquo;t
+required, but there will be games and maybe prizes. For the book basket exchange, bring one book
+you read this year and loved, wrapped up as a gift basket. Any genre is welcome, as long as it
+wasn&rsquo;t a past book of the month.
+
 To RSVP, use the link in the
 [Anxious Girls Book Club Instagram](https://www.instagram.com/anxiousgirlsbookclub/) bio.

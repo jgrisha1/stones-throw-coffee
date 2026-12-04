@@ -121,6 +121,17 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
     end: '2027-01-03T23:59:00-05:00',
   },
   {
+    title: 'Light Up Lakeshore',
+    when: 'November 29, 2026 to January 1, 2027 (holiday market December 5, 3 to 7 PM)',
+    where: 'Lakeshore Park, 5930 Lyons View Pike',
+    blurb:
+      'Holiday lights in the park to raise money for Lakeshore Park Conservancy, with a kickoff market of local makers, food trucks, and nonprofits.',
+    url: 'https://www.visitknoxville.com/event/light-up-lakeshore/36146/',
+    linkLabel: 'Visit Knoxville',
+    start: '2026-11-29T00:00:00-05:00',
+    end: '2027-01-01T23:59:00-05:00',
+  },
+  {
     title: 'Sunset at the Sunsphere',
     when: 'First Fridays, November to March (next: January 8, 2027)',
     where: 'Sunsphere Observation Deck',
