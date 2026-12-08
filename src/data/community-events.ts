@@ -122,6 +122,28 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
     end: '2027-01-01T23:59:00-05:00',
   },
   {
+    title: 'New Year’s Eve at the Sunsphere',
+    when: 'Thursday, December 31, 9 PM to 12:15 AM',
+    where: 'Festival Lawn at World’s Fair Park',
+    blurb:
+      'An alcohol-free, family-friendly night with food trucks, live music, a silent disco, and a ball drop from the Sunsphere at midnight.',
+    url: 'https://www.knoxvilletn.gov/1007/New-Years-Eve-at-the-Sunsphere',
+    linkLabel: 'City of Knoxville',
+    start: '2026-12-31T21:00:00-05:00',
+    end: '2027-01-01T00:15:00-05:00',
+  },
+  {
+    title: 'MLK Celebration Concert',
+    when: 'Sunday, January 17, 2027, 3 PM',
+    where: 'Bijou Theatre',
+    blurb:
+      'The Knoxville Symphony honors Dr. Martin Luther King Jr., in partnership with the Bijou Theatre and Beck Cultural Exchange Center. Open to the public.',
+    url: 'https://knoxvillesymphony.com/concert/mlk-concert/',
+    linkLabel: 'Knoxville Symphony',
+    start: '2027-01-17T15:00:00-05:00',
+    end: '2027-01-17T18:00:00-05:00',
+  },
+  {
     title: 'Sunset at the Sunsphere',
     when: 'First Fridays, November to March (next: January 8, 2027)',
     where: 'Sunsphere Observation Deck',
