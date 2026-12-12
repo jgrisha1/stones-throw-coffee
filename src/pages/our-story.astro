@@ -21,7 +21,6 @@ const TRANSCRIPT = [
   description="Meet Casey and Zoey Stone, founders of Stone's Throw Coffee, a queer-owned coffee shop and community hub in South Knoxville."
 >
 
-  <!-- Page header -->
   <section class="section section--pine story-header">
     <div class="wrap">
       <p class="eyebrow">{isOpen() ? 'Now open' : openingDateShort() ? `Opening ${openingDateShort()}` : 'Opening soon'} &middot; South Knoxville</p>
@@ -31,13 +30,10 @@ const TRANSCRIPT = [
       </p>
     </div>
 
-    <!-- placeholder for our-story hero image -->
     <div class="story-header__img" aria-hidden="true">
-      <!-- Replace with: public/images/our-story-coffee-plants-books.webp (1600×900) -->
     </div>
   </section>
 
-  <!-- Who We Are -->
   <section class="section">
     <div class="wrap">
       <p class="eyebrow">Meet the founders</p>
@@ -50,7 +46,6 @@ const TRANSCRIPT = [
 
       <div class="grid founders-grid">
 
-        <!-- Casey card -->
         <div class="card founder-card">
           <div class="founder-card__portrait">
             <img src={`${base}/images/portrait-casey.webp`} alt="Casey Stone, co-owner of Stone's Throw Coffee" width="120" height="120" loading="lazy" />
@@ -78,7 +73,6 @@ const TRANSCRIPT = [
           </p>
         </div>
 
-        <!-- Zoey card -->
         <div class="card founder-card">
           <div class="founder-card__portrait">
             <img src={`${base}/images/portrait-zoey.webp`} alt="Zoey Stone, co-owner of Stone's Throw Coffee" width="120" height="120" loading="lazy" />
@@ -110,7 +104,6 @@ const TRANSCRIPT = [
 
   <MoonDivider />
 
-  <!-- What We Are -->
   <section class="section section--tint">
     <div class="wrap prose">
       <p class="eyebrow">What we are</p>
@@ -137,7 +130,6 @@ const TRANSCRIPT = [
     </div>
   </section>
 
-  <!-- Vision -->
   <section class="section">
     <div class="wrap">
       <p class="eyebrow">What we&rsquo;re building</p>
@@ -185,7 +177,6 @@ const TRANSCRIPT = [
     </div>
   </section>
 
-  <!-- Video from the owners (self-hosted: public/video/) -->
   <section class="section section--tint" id="watch" aria-labelledby="video-heading">
     <div class="wrap" style="text-align: center;">
       <p class="eyebrow" style="margin-inline: auto;">Watch</p>
@@ -228,7 +219,6 @@ const TRANSCRIPT = [
     </div>
   </section>
 
-  <!-- In the news -->
   {PRESS.length > 0 && (
     <section class="section" id="in-the-news" aria-labelledby="press-heading">
       <div class="wrap">

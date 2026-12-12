@@ -30,8 +30,8 @@ const onUpdates = Astro.url.pathname.replace(/\/?$/, '/') === `${base}/updates/`
   <div class="wrap">
     <h2 id="signup-heading" style="margin-top:0;">{heading}</h2>
     <p>
-      Get event announcements, menu specials, and local artist features. No spam, no selling your
-      info. Just what&rsquo;s happening{open ? '.' : ' as we build the shop.'}
+      Get event announcements, menu specials, and local artist features{open ? '.' : ' as we build the shop.'}{' '}
+      We&rsquo;ll only email you shop news, and we won&rsquo;t sell your address.
     </p>
     {
       ready ? (
@@ -57,7 +57,7 @@ const onUpdates = Astro.url.pathname.replace(/\/?$/, '/') === `${base}/updates/`
         </form>
       ) : (
         <p>
-          <!-- TODO: set newsletterAction in src/config.ts to replace this fallback with a signup form -->
+          {/* TODO: set newsletterAction in src/config.ts to replace this fallback with a signup form */}
           Our email list is opening soon. {has(BUSINESS.social.instagram) ? (
             <>
               <a href={BUSINESS.social.instagram} rel="noopener">Follow us on Instagram</a> for

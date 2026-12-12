@@ -19,5 +19,8 @@ const BASE = '/';
 export default defineConfig({
   site: 'https://stonesthrowknoxville.com',
   base: BASE,
+  // Keep a space where source lines wrap between words and links. Astro 7's
+  // default ('jsx') drops it and glues the words together.
+  compressHTML: true,
   integrations: [sitemap()],
 });
