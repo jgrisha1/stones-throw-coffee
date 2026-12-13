@@ -42,7 +42,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/,'');
   ogTitle={open ? "Stone's Throw Coffee Is Open in South Knoxville" : openShort ? `Stone's Throw Coffee Opens ${openShort} in South Knoxville` : "Stone's Throw Coffee Is Coming Soon to South Knoxville"}
   ogDescription="A queer-owned South Knoxville coffee shop and community arts space built around coffee, local art, sober-friendly events, mutual aid, and community care."
 >
-  <link slot="head" rel="preload" as="image" href={`${base}/images/home-hero-forest-coffeehouse.webp`} imagesrcset={`${base}/images/home-hero-forest-coffeehouse-640.webp 640w, ${base}/images/home-hero-forest-coffeehouse-1024.webp 1024w, ${base}/images/home-hero-forest-coffeehouse.webp 1200w`} imagesizes="100vw" fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" href={`${base}/images/shop-lounge.webp`} imagesrcset={`${base}/images/shop-lounge-640.webp 640w, ${base}/images/shop-lounge-1024.webp 1024w, ${base}/images/shop-lounge.webp 1200w`} imagesizes="100vw" fetchpriority="high" />
 
   <section class="hero hero--coming-soon">
     <div class="hero-background" aria-hidden="true"></div>
@@ -307,7 +307,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/,'');
 
 </Base>
 
-<style define:vars={{ heroBg: `url(${base}/images/home-hero-forest-coffeehouse.webp)`, heroBgSm: `url(${base}/images/home-hero-forest-coffeehouse-640.webp)`, heroBgMd: `url(${base}/images/home-hero-forest-coffeehouse-1024.webp)` }}>
+<style define:vars={{ heroBg: `url(${base}/images/shop-lounge.webp)`, heroBgSm: `url(${base}/images/shop-lounge-640.webp)`, heroBgMd: `url(${base}/images/shop-lounge-1024.webp)` }}>
   /* ── Coming-soon hero ── */
   .hero--coming-soon {
     background: var(--green-deep);

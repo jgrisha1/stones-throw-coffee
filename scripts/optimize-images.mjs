@@ -17,11 +17,6 @@ const IMAGES = path.resolve('public/images');
 
 // [source, output, max width, webp quality]
 const JOBS = [
-  ['home-hero-forest-coffeehouse.png', 'home-hero-forest-coffeehouse.webp', 1920, 80],
-  ['support-community-hands.png', 'support-community-hands.webp', 1920, 80],
-  ['our-story-coffee-plants-books.png', 'our-story-coffee-plants-books.webp', 1920, 80],
-  ['local-art-makers-wall.png', 'local-art-makers-wall.webp', 1920, 80],
-  ['menu-flavors-botanical-syrups.png', 'menu-flavors-botanical-syrups.webp', 1920, 80],
   ['events-open-mic-community.png', 'events-open-mic-community.webp', 1920, 80],
   ['decor-botanicals.png', 'decor-botanicals.webp', 1200, 80],
   // portraits render at 120px circles — 480px covers 4x DPR
