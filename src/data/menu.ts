@@ -106,6 +106,11 @@ export const MENU: MenuSection[] = [
       { name: 'Half Pound Gourmet Cookies', prices: [{ amount: 6.0 }] },
       { name: 'Bagel with Cream Cheese', prices: [{ amount: 5.5 }] },
       {
+        name: 'Mylk Labs Oatmeal',
+        description: 'Vegan and gluten-free.',
+        prices: [{ amount: 5.0 }],
+      },
+      {
         name: 'Frog Juice Kombucha',
         description: 'Artisanal kombucha from our partners at Frog Juice.',
         prices: [{ amount: 6.0 }],
