@@ -27,19 +27,19 @@ export const MENU: MenuSection[] = [
   {
         name: 'Espresso Drinks',
         items: [
-          { name: 'Latte', prices: [{ label: 'Medium', amount: 5.0 }, { label: 'Large', amount: 5.25 }] },
+          { name: 'Latte', prices: [{ label: 'Medium', amount: 5.0 }, { label: 'Large', amount: 5.5 }] },
           {
                     name: 'Specialty Latte',
                     description: 'Rotating seasonal house flavors. Check our socials or the specials board for what’s on now.',
-                    prices: [{ label: 'Medium', amount: 5.5 }, { label: 'Large', amount: 6.0 }],
+                    prices: [{ label: 'Medium', amount: 6.0 }, { label: 'Large', amount: 6.5 }],
           },
-          { name: 'Cappuccino', prices: [{ label: 'Small', amount: 4.75 }, { label: 'Medium', amount: 5.0 }] },
-          { name: 'Macchiato', prices: [{ amount: 4.25 }] },
-          { name: 'Americano', prices: [{ label: 'Medium', amount: 4.5 }, { label: 'Large', amount: 4.75 }] },
+          { name: 'Cappuccino', prices: [{ label: 'Small', amount: 4.75 }, { label: 'Medium', amount: 5.25 }] },
+          { name: 'Macchiato', prices: [{ amount: 4.5 }] },
+          { name: 'Americano', prices: [{ label: 'Medium', amount: 4.5 }, { label: 'Large', amount: 5.0 }] },
           {
                     name: 'Dirty Chai',
                     description: 'Spiced chai latte with a shot of espresso.',
-                    prices: [{ label: 'Medium', amount: 5.0 }, { label: 'Large', amount: 5.25 }],
+                    prices: [{ label: 'Medium', amount: 5.0 }, { label: 'Large', amount: 5.5 }],
           },
           { name: 'Double Shot', prices: [{ amount: 2.5 }] },
           { name: 'Add One Shot', prices: [{ amount: 0.75 }] },
@@ -53,7 +53,7 @@ export const MENU: MenuSection[] = [
           {
                     name: 'Premium Loose Leaf Tea',
                     description: 'Hand-steeped loose leaf: black, green, white, oolong, and herbal teas.',
-                    prices: [{ label: 'Medium', amount: 5.15 }, { label: 'Large', amount: 5.35 }],
+                    prices: [{ label: 'Medium', amount: 5.5 }, { label: 'Large', amount: 6.0 }],
           },
           {
                     name: 'Matcha Latte',
@@ -86,25 +86,10 @@ export const MENU: MenuSection[] = [
               ],
   },
   {
-    name: 'Specialty Drinks',
-    items: [
-      {
-        name: 'Mushroom Coffee',
-        description: 'One spoonful of chaga powder added to an iced latte.',
-        prices: [{ label: 'Medium', amount: 6.75 }, { label: 'Large', amount: 7.0 }],
-      },
-    ],
-  },
-  {
     name: 'Snacks & Bottled Drinks',
     items: [
-      {
-        name: 'Snack Pack',
-        description: 'Vegan and gluten-free, assembled in house.',
-        prices: [{ amount: 5.0 }],
-      },
       { name: 'Half Pound Gourmet Cookies', prices: [{ amount: 6.0 }] },
-      { name: 'Bagel with Cream Cheese', prices: [{ amount: 5.5 }] },
+      { name: 'Bagel with Cream Cheese', prices: [{ amount: 6.5 }] },
       {
         name: 'Mylk Labs Oatmeal',
         description: 'Vegan and gluten-free.',
@@ -119,10 +104,11 @@ export const MENU: MenuSection[] = [
   },
   {
         name: 'Customizations',
-        note: 'One complimentary flavor is included with any drink. Whole milk and half and half are standard; soy, oat, and almond milk are available.',
+        note: 'One complimentary flavor is included with any drink. Whole milk and half and half are standard; soy, oat, and almond milk are available. Decaf is available.',
         items: [
-          { name: 'Additional Flavor', prices: [{ amount: 0.25 }] },
-          { name: 'Alt Milk (soy, oat, or almond)', prices: [{ amount: 0.5 }] },
+          { name: 'Additional Flavor', prices: [{ amount: 0.5 }] },
+          { name: 'Alt Milk (soy, oat, or almond)', prices: [{ amount: 0.75 }] },
+          { name: 'Chaga Add-In', prices: [{ amount: 1.5 }] },
               ],
   },
   ];
@@ -130,11 +116,13 @@ export const MENU: MenuSection[] = [
 /**
  * Flavor list - rendered as real HTML text on the Menu page (scannable on
  * mobile, readable by Google). One flavor is complimentary with each
- * eligible drink; additional flavors are $0.25 each.
+ * eligible drink; additional flavors are $0.50 each.
  */
 export const FLAVORS = [
     'Butter pecan',
     'Butterscotch',
+    'Blueberry',
+    'Brown sugar',
     'Candied orange',
     'Caramel',
     'Chai',
@@ -143,11 +131,13 @@ export const FLAVORS = [
     'Cookie butter',
     'French vanilla',
     'Lavender',
+    'Maple pancake',
     'Peanut butter',
     'Pumpkin spice',
     'Roasted hazelnut',
     'Sugar-free caramel',
     'Sugar-free vanilla',
+    'Toasted marshmallow',
     'White chocolate',
   ];
 

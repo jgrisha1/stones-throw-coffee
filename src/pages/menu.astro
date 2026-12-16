@@ -93,8 +93,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/,'');
         <h2 id="food">Food</h2>
         <p class="menu-section__note">
           Grab a bite with your drink: baked goods from local SoKno businesses like Silver Springs
-          Bakery, plus our vegan, gluten-free snack packs. The snack packs are made from
-          prepackaged items and assembled in house with gloves to avoid cross-contamination.
+          Bakery, plus vegan, gluten-free oatmeal.
         </p>
       </div>
 
@@ -114,7 +113,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/,'');
       <p>
         Choose from classic coffeehouse flavors, cozy bakery flavors, nutty favorites, and
         sugar-free options. One flavor is complimentary with each eligible drink; additional
-        flavors are $0.25 each.
+        flavors are $0.50 each. Seasonal flavors rotate in too.
       </p>
       <ul class="flavor-list">
         {FLAVORS.map((flavor) => <li>{flavor}</li>)}
@@ -122,10 +121,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/,'');
 
       <h2 id="mushroom-coffee">About our mushroom coffee</h2>
       <p>
-        If you&rsquo;ve been searching for mushroom coffee in Knoxville, this is ours. Our Mushroom
-        Coffee combines chaga powder with an iced latte. Chaga adds a mild, earthy note while the
+        If you&rsquo;ve been searching for mushroom coffee in Knoxville, this is ours. Add chaga powder
+        to an iced latte for $1.50. Chaga adds a mild, earthy note while the
         espresso and milk keep the drink familiar. Follow our
-        <a href={`${base}/updates/`}>updates</a> for opening details and event announcements.
+        <a href={`${base}/updates/`}>updates</a> for shop news and event announcements.
       </p>
       <h2 id="community-partners">Community Partners &amp; Associations</h2>
       <p>
