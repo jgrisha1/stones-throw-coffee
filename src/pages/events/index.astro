@@ -10,8 +10,6 @@ import { holidayClosingNote } from '../../config';
 const AROUND_VISIBLE = 3;
 
 const now = new Date();
-// the shop is closed Sunday, Dec 20, 2026; remove after that date
-const dndNote = now < new Date('2026-12-21T00:00:00-05:00') ? ' (no game December 20)' : '';
 // drop the start date once the first teen meetup has happened
 const teensStart = now < new Date('2027-01-09T00:00:00-05:00') ? ', starting January 8' : '';
 // food drive drop-off ends Friday, Dec 18, 2026; remove the section after that date
@@ -107,11 +105,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/,'');
         <ul>
           <li>
             <strong>Dungeons &amp; Dragons</strong>
-            <span>Every Sunday, 2:00 to 6:00 PM{dndNote}</span>
-            <a
-              href="https://www.facebook.com/events/1663408475286791/"
-              target="_blank"
-              rel="noopener noreferrer">See all dates on Facebook<span class="visually-hidden"> (opens in a new tab)</span></a>
+            <span>Every Sunday, 2:00 to 6:00 PM</span>
           </li>
           <li>
             <strong>Within the Oaken Eye</strong>
