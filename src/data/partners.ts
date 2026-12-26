@@ -42,7 +42,14 @@ export const PARTNERS: { name: string; url?: string; image?: string; alt?: strin
     width: 480,
     height: 480,
   },
-  { name: 'Silver Springs Bakery', url: 'https://www.instagram.com/silverspringsbakery/' },
+  {
+    name: 'Silver Springs Bakery',
+    url: 'https://www.instagram.com/silverspringsbakery/',
+    image: 'silver-springs-bakery.webp',
+    alt: 'Silver Springs Bakery logo: a round chocolate chip cookie with the words Silver Springs Bakery in black and purple lettering, stars and a crescent moon, and a purple rolling pin',
+    width: 480,
+    height: 480,
+  },
 ];
 
 /**
