@@ -37,17 +37,6 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
     end: '2027-01-03T21:00:00-05:00',
   },
   {
-    title: 'Tour de Lights',
-    when: 'Saturday, December 12, 3:30 to 7:30 PM',
-    where: 'Covenant Health Park',
-    blurb:
-      'A holiday bike ride and festival with a costume contest, live holiday music, and a grand prize drawing. Registration is online.',
-    url: 'https://www.visitknoxville.com/tourdelights/',
-    linkLabel: 'VisitKnoxville.com/TourDeLights',
-    start: '2026-12-12T15:30:00-05:00',
-    end: '2026-12-12T19:30:00-05:00',
-  },
-  {
     title: 'Downtown Knoxville Peppermint Trail',
     when: 'November 27, 2026 to January 3, 2027',
     where: 'Downtown Knoxville',

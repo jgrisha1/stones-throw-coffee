@@ -12,6 +12,7 @@ const AROUND_VISIBLE = 3;
 const now = new Date();
 // drop the start date once the first teen meetup has happened
 const teensStart = now < new Date('2027-01-09T00:00:00-05:00') ? ', starting January 8' : '';
+const coffeeChatStart = now < new Date('2027-01-10T00:00:00-05:00') ? ', starting January 9' : '';
 // food drive drop-off ends Friday, Dec 18, 2026; remove the section after that date
 const showFoodDrive = now < new Date('2026-12-19T00:00:00-05:00');
 const aroundKnoxville = COMMUNITY_EVENTS.filter((e) => new Date(e.end) >= now).sort(
@@ -101,7 +102,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/,'');
       }
 
       <div class="weekly-events" id="weekly">
-        <h2>Every week at Stone&rsquo;s Throw</h2>
+        <h2>Regular events at Stone&rsquo;s Throw</h2>
         <ul>
           <li>
             <strong>Dungeons &amp; Dragons</strong>
@@ -126,6 +127,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/,'');
               href="https://www.facebook.com/events/2256936791551981/"
               target="_blank"
               rel="noopener noreferrer">See all dates on Facebook<span class="visually-hidden"> (opens in a new tab)</span></a>
+          </li>
+          <li>
+            <strong>ASL Coffee Chat with Sign of Change</strong>
+            <span>Second Saturday of the month, 9:00 to 11:00 AM{coffeeChatStart}, all are welcome</span>
           </li>
         </ul>
         <p class="menu-item__desc">
