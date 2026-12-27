@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import EmailSignup from '../components/EmailSignup.astro';
 import NewsletterPopup from '../components/NewsletterPopup.astro';
+import { SPECIALS } from '../data/menu';
 import MoonDivider from '../components/MoonDivider.astro';
 import PhotoStrip from '../components/PhotoStrip.astro';
 import { BUSINESS, fullAddress, hasStreetAddress, hoursDisplay, hoursNote, hoursSummary, isOpen, openingAnnouncementActive, openingDateShort, openingDateWeekday } from '../config';
@@ -303,7 +304,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/,'');
 
   <EmailSignup />
 
-  {!openingAnnouncementActive() && <NewsletterPopup />}
+  {/* While there are specials, their popup carries the email signup instead. */}
+  {!openingAnnouncementActive() && SPECIALS.length === 0 && <NewsletterPopup />}
 
 </Base>
 

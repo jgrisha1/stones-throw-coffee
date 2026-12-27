@@ -1,13 +1,20 @@
 ---
 /**
- * Drink specials pop-up, built around a photo of the shop's own specials board.
+ * Drink specials pop-up, built around a photo of the shop's own specials board, with the
+ * email-list signup in it.
  *
  * Mounted by Base.astro on every page except the Menu page (the specials are already there).
- * It opens once per visitor for each set of specials, keyed on SPECIALS_POSTED, and renders
- * nothing when SPECIALS is empty. The drinks are also written out as text, so nobody has to
- * read the chalk. While it is due, the home-page newsletter popup stays away for that visit.
+ * On the home page (`always`) it opens on every visit. Elsewhere it opens once per visitor for
+ * each set of specials, keyed on SPECIALS_POSTED. It renders nothing when SPECIALS is empty,
+ * and the home page then falls back to the newsletter popup. The drinks are also written out
+ * as text, so nobody has to read the chalk.
  */
+import { BUSINESS, has } from '../config';
 import { SPECIALS, SPECIALS_POSTED } from '../data/menu';
+interface Props {
+  always?: boolean;
+}
+const { always = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
@@ -20,6 +27,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       aria-modal="true"
       aria-labelledby="sp-title"
       data-posted={SPECIALS_POSTED}
+      data-always={always ? 'true' : undefined}
       hidden
     >
       <div class="sp-card" tabindex="-1">
@@ -49,8 +57,22 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               </li>
             ))}
           </ul>
+          {has(BUSINESS.newsletterAction) && (
+            <div class="sp-signup" id="sp-signup">
+              <p class="sp-signup-lead">Get menu specials and event news by email.</p>
+              <form class="sp-form" id="sp-form" action={BUSINESS.newsletterAction} method="post">
+                <input type="hidden" name="_subject" value="New email-list signup: specials popup" />
+                <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+                <label class="visually-hidden" for="sp-email">Email address</label>
+                <input id="sp-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com" />
+                <button class="btn btn--solid" type="submit" id="sp-submit">Sign up</button>
+              </form>
+              <p class="sp-fine">We&rsquo;ll only email you shop news, and we won&rsquo;t sell your address.</p>
+              <p class="sp-status" id="sp-status" role="status" aria-live="polite" />
+            </div>
+          )}
           <div class="sp-actions">
-            <a class="btn btn--solid" href={`${base}/menu/`}>See the menu</a>
+            <a class="sp-more" href={`${base}/menu/`}>See the menu</a>
             <button type="button" class="sp-later" id="sp-later">Close</button>
           </div>
         </div>
@@ -141,6 +163,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   }
   .sp-list span { display: block; font-size: 0.95rem; color: var(--ink-soft); }
   .sp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; }
+  .sp-signup { margin: 0 0 0.5rem; padding-top: 0.75rem; border-top: 1px solid var(--cream-deep); }
+  .sp-signup-lead { margin: 0 0 0.5rem; font-weight: 700; color: var(--green-deep); }
+  .sp-form { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .sp-form input[type='email'] { flex: 1 1 11rem; min-width: 0; }
+  .sp-form .btn { flex: 0 0 auto; }
+  .sp-fine { margin: 0.4rem 0 0; font-size: 0.82rem; color: var(--ink-soft); }
+  .sp-status { margin: 0.4rem 0 0; font-size: 0.95rem; color: var(--green); }
+  .sp-status:empty { display: none; }
+  .sp-status[data-state='error'] { color: var(--brown); }
+  .sp-more,
   .sp-later {
     display: inline-flex;
     align-items: center;
@@ -152,14 +184,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     font-size: 0.95rem;
     text-decoration: underline;
     text-underline-offset: 3px;
-    color: var(--ink-soft);
     cursor: pointer;
   }
+  .sp-more { color: var(--green); font-weight: 700; }
+  .sp-later { color: var(--ink-soft); }
   .sp-later:hover { color: var(--green-deep); }
   @media (max-width: 640px) {
     .sp-card { grid-template-columns: 1fr; gap: 0.9rem; padding: 1.25rem; }
-    .sp-photo { width: auto; max-width: 100%; max-height: 28dvh; margin: 1.5rem auto 0; }
+    .sp-photo { width: auto; max-width: 100%; max-height: 22dvh; margin: 1.25rem auto 0; }
     .sp-title { font-size: 1.5rem; }
+    .sp-body, .sp-body p, .sp-body li { line-height: 1.35; }
     .sp-desc { margin-bottom: 0.6rem; }
     .sp-list { margin-bottom: 0.75rem; }
     .sp-list li { margin-bottom: 0.4rem; }
@@ -176,18 +210,24 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     if (!el) return;
     var KEY = 'stc-specials-seen';
     var posted = el.getAttribute('data-posted');
+    var SIGNED_KEY = 'stc-newsletter-popup';
+    var signup = document.getElementById('sp-signup');
     try {
-      if (localStorage.getItem(KEY) === posted) return;
+      // The home page shows it every time; other pages only once for each set of specials.
+      if (!el.hasAttribute('data-always') && localStorage.getItem(KEY) === posted) return;
+      // Don't ask someone who already joined through a popup.
+      if (signup && (localStorage.getItem(SIGNED_KEY) === 'signed' || localStorage.getItem('stc-opening-popup') === 'signed')) {
+        signup.hidden = true;
+      }
     } catch (e) {}
-    // Tells the newsletter popup to sit this visit out, so two popups never stack.
-    try { sessionStorage.setItem('stc-specials-visit', '1'); } catch (e) {}
 
     var card = el.querySelector('.sp-card');
     var photo = el.querySelector('.sp-photo');
     var lastFocus = null;
 
     function focusables() {
-      return el.querySelectorAll('button, [href]');
+      var all = el.querySelectorAll('button, [href], input:not([type=hidden]):not([tabindex="-1"])');
+      return Array.prototype.filter.call(all, function (n) { return n.getClientRects().length > 0; });
     }
     function onKeydown(e) {
       if (e.key === 'Escape') { close(); return; }
@@ -218,6 +258,30 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     document.getElementById('sp-close').addEventListener('click', close);
     document.getElementById('sp-later').addEventListener('click', close);
     el.addEventListener('mousedown', function (e) { if (e.target === el) close(); });
+
+    var form = document.getElementById('sp-form');
+    var statusEl = document.getElementById('sp-status');
+    var submitBtn = document.getElementById('sp-submit');
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        statusEl.removeAttribute('data-state');
+        statusEl.textContent = 'Signing you up\u2026';
+        submitBtn.disabled = true;
+        fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+          .then(function (res) {
+            if (!res.ok) throw new Error('bad response');
+            try { localStorage.setItem(SIGNED_KEY, 'signed'); } catch (err) {}
+            form.hidden = true;
+            statusEl.textContent = 'Thanks, you\u2019re on the list!';
+          })
+          .catch(function () {
+            submitBtn.disabled = false;
+            statusEl.setAttribute('data-state', 'error');
+            statusEl.textContent = 'Something went wrong. Please try again.';
+          });
+      });
+    }
 
     // Fetch the photo ahead of opening, only for people who will actually see it.
     if (photo) photo.loading = 'eager';

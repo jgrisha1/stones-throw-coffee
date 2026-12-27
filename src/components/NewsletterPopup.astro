@@ -242,8 +242,6 @@ const open = isOpen();
 
     function open() {
       if (shown) return;
-      // The specials popup has this visit; ask about the newsletter another time.
-      try { if (sessionStorage.getItem('stc-specials-visit')) return; } catch (e) {}
       shown = true;
       lastFocus = document.activeElement;
       el.hidden = false;
