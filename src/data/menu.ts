@@ -154,14 +154,19 @@ export const TEAS: { name: string; notes?: string }[] = [
 
 
 /**
- * Seasonal drinks from the shop's specials board (posted December 3, 2026).
- * No prices were posted. Empty this list when the board changes and the
- * section disappears from the Menu page.
+ * Drinks from the shop's specials board (posted December 27, 2026). No prices
+ * were posted. Shown on the Menu page and in the specials pop-up.
+ *
+ * When the board changes: update this list, SPECIALS_POSTED, and
+ * public/images/specials-board.webp. A new SPECIALS_POSTED date shows the
+ * pop-up again to people who already closed it. Empty the list to remove both
+ * the pop-up and the Menu section.
  */
-export const HOLIDAY_SPECIALS: { name: string; flavors: string }[] = [
-  { name: 'The Yule', flavors: 'Chocolate, orange, and vanilla.' },
-  { name: 'The Krampus', flavors: 'Apple, chai, caramel, and cayenne.' },
-  { name: 'The Skellington', flavors: 'Chocolate, white chocolate, and peppermint.' },
+export const SPECIALS_POSTED = '2026-12-27';
+export const SPECIALS: { name: string; flavors: string }[] = [
+  { name: 'I Am Protected', flavors: 'White chocolate, peppermint, and vanilla.' },
+  { name: 'Money Comes to Me', flavors: 'Pumpkin, maple pancake, vanilla, and cinnamon powder.' },
+  { name: 'I Attract What I Need', flavors: 'Apple, spiced brown sugar, honey, and caramel.' },
 ];
 
 export const formatPrice = (p: Price) =>
