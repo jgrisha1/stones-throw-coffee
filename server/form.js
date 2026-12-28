@@ -129,7 +129,9 @@ export async function handleForm(request, env, connect) {
 
   try {
     const message = buildMessage({ from: INBOX, to: INBOX, replyTo: email, subject, text: lines.join('\n\n') });
-    await sendMail(connect, { user: env.FASTMAIL_USER || INBOX, pass: env.FASTMAIL_APP_PASSWORD, to: INBOX, message });
+    // App passwords are letters and digits, so any space came in with the paste.
+    const pass = env.FASTMAIL_APP_PASSWORD.replace(/\s+/g, '');
+    await sendMail(connect, { user: (env.FASTMAIL_USER || INBOX).trim(), pass, to: INBOX, message });
   } catch (error) {
     console.error('form send failed:', error.message); // the step that failed, never what was typed
     // 500, not 502: the edge replaces a 502 with its own bare error page.
