@@ -9,7 +9,7 @@ const { event: e } = Astro.props;
 if (!/^https?:\/\//i.test(e.url)) throw new Error(`Community event "${e.title}" has a non-http(s) URL`);
 ---
 
-<li>
+<li data-ends={e.end}>
   <span class="around-knox__tag">Community event</span>
   <strong>{e.title}</strong>
   <span class="around-knox__when">

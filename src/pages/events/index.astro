@@ -15,8 +15,12 @@ const teensStart = now < new Date('2027-01-09T00:00:00-05:00') ? ', starting Jan
 const coffeeChatStart = now < new Date('2027-01-10T00:00:00-05:00') ? ', starting January 9' : '';
 // food drive drop-off ends Friday, Dec 18, 2026; remove the section after that date
 const showFoodDrive = now < new Date('2026-12-19T00:00:00-05:00');
+// Soonest first: something still to come sorts by its start, something already running by
+// when it ends, so long-running listings don't sit on top of this week's dates.
+const nextDate = (e: { start: string; end: string }) =>
+  new Date(e.start) > now ? new Date(e.start).valueOf() : new Date(e.end).valueOf();
 const aroundKnoxville = COMMUNITY_EVENTS.filter((e) => new Date(e.end) >= now).sort(
-  (a, b) => new Date(a.start).valueOf() - new Date(b.start).valueOf(),
+  (a, b) => nextDate(a) - nextDate(b),
 );
 const all = await getCollection('events', ({ data }) => !data.draft);
 const upcoming = all
@@ -240,9 +244,28 @@ const base = import.meta.env.BASE_URL.replace(/\/$/,'');
               </details>
             )}
             <p class="menu-item__desc">
-              More holiday happenings are on the{' '}
+              More happenings are on the{' '}
               <a href="https://www.visitknoxville.com/events/" target="_blank" rel="noopener noreferrer">Visit Knoxville events calendar</a>.
             </p>
+            {/* Hide listings that ended since the last build, then refill the visible slots. */}
+            <script is:inline define:vars={{ visible: AROUND_VISIBLE }}>
+              (function () {
+                var box = document.getElementById('around-knoxville');
+                if (!box) return;
+                var items = box.querySelectorAll('li[data-ends]');
+                for (var i = 0; i < items.length; i++) {
+                  if (Date.parse(items[i].getAttribute('data-ends')) < Date.now()) items[i].remove();
+                }
+                var list = box.querySelector('ul');
+                var more = box.querySelector('.around-knox__more');
+                if (more) {
+                  var rest = more.querySelector('ul');
+                  while (list.children.length < visible && rest.firstElementChild) list.appendChild(rest.firstElementChild);
+                  if (rest.children.length) more.querySelector('summary').textContent = 'See ' + rest.children.length + ' more around Knoxville';
+                  else more.remove();
+                }
+              })();
+            </script>
           </div>
         )
       }

@@ -27,7 +27,7 @@ export interface CommunityEvent {
 export const COMMUNITY_EVENTS: CommunityEvent[] = [
   {
     title: 'Holidays on Ice',
-    when: 'November 27, 2026 to January 3, 2027 (hours vary by day)',
+    when: 'Through January 3, 2027 (hours vary by day)',
     where: 'Market Square',
     blurb:
       'Outdoor ice skating in the heart of downtown, with themed nights, skate parties, and Sunday ice cream sundaes.',
@@ -38,7 +38,7 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
   },
   {
     title: 'Downtown Knoxville Peppermint Trail',
-    when: 'November 27, 2026 to January 3, 2027',
+    when: 'Through January 3, 2027',
     where: 'Downtown Knoxville',
     blurb: 'A trail of peppermint treats and holiday finds at cafes, shops, and restaurants downtown.',
     url: 'https://www.visitknoxville.com/event/downtown-knoxville-peppermint-trail/36435/',
@@ -48,10 +48,10 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
   },
   {
     title: 'Light Up Lakeshore',
-    when: 'November 29, 2026 to January 1, 2027 (holiday market December 5, 3 to 7 PM)',
+    when: 'Nightly through January 1, 2027',
     where: 'Lakeshore Park, 5930 Lyons View Pike',
     blurb:
-      'Holiday lights in the park to raise money for Lakeshore Park Conservancy, with a kickoff market of local makers, food trucks, and nonprofits.',
+      'Holiday lights in the park to raise money for Lakeshore Park Conservancy.',
     url: 'https://www.visitknoxville.com/event/light-up-lakeshore/36146/',
     linkLabel: 'Visit Knoxville',
     start: '2026-11-29T00:00:00-05:00',
@@ -102,7 +102,7 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
   },
   {
     title: 'Sunset at the Sunsphere',
-    when: 'First Fridays, November to March (next: January 8, 2027)',
+    when: 'First Fridays, November to March (check the organizer for dates)',
     where: 'Sunsphere Observation Deck',
     blurb:
       'Watch the sunset over Knoxville from the observation deck, with refreshments and a featured local maker. Times vary with sunset.',
