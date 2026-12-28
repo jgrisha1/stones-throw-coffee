@@ -47,7 +47,7 @@ export const BUSINESS = {
   // phoneDisplay is what humans see.
   phone: '', // e.g. '+18655551234'
   phoneDisplay: '', // e.g. '(865) 555-1234'
-  email: 'stonesthrowcoffeeco@gmail.com',
+  email: 'contact@stonesthrowknoxville.com', // public address; forms still deliver through Formspree
 
   // --- Hours ---
   // 8am to 6pm every day except Tuesday (closed). Shown on the site now, but only emitted
