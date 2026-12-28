@@ -90,9 +90,9 @@ export async function sendMail(connect, { user, pass, to, message }) {
   }
 }
 
-const reply = (request, status, message, step) => {
+const reply = (request, status, message) => {
   if ((request.headers.get('Accept') || '').includes('application/json')) {
-    return Response.json(status < 300 ? { ok: true } : { error: message, step }, { status });
+    return Response.json(status < 300 ? { ok: true } : { error: message }, { status });
   }
   // Without JavaScript the browser lands here, so give it a readable page.
   return new Response(
@@ -135,7 +135,7 @@ export async function handleForm(request, env, connect) {
   } catch (error) {
     console.error('form send failed:', error.message); // the step that failed, never what was typed
     // 500, not 502: the edge replaces a 502 with its own bare error page.
-    return reply(request, 500, 'Something went wrong. Please email ' + INBOX + '.', String(error.message).slice(0, 80));
+    return reply(request, 500, 'Something went wrong. Please email ' + INBOX + '.');
   }
   return reply(request, 200, thanks);
 }

@@ -5,7 +5,7 @@
  * Rendered hidden, then revealed by the inline script ONCE per visitor after a
  * short delay / scroll / exit-intent - never on first paint, and never again
  * once dismissed or signed up (stored in localStorage on the device). Submits
- * to the same Formspree form as the signup band via AJAX, so the visitor gets
+ * to the same /api/form address as the signup band via AJAX, so the visitor gets
  * an inline "Thanks!" without leaving the page. Only rendered when a newsletter
  * endpoint is configured.
  */
@@ -273,7 +273,7 @@ const open = isOpen();
       if (e.target === el) close('dismissed'); // backdrop click
     });
 
-    // AJAX submit to Formspree - inline thanks, no new tab.
+    // AJAX submit - inline thanks, no new tab.
     if (form) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();

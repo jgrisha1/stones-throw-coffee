@@ -7,7 +7,7 @@
  * after the first page loads, and again in a later visit until the person signs up. The script
  * also checks the date in the browser, so a visitor who loads an older build after opening day
  * is not shown it. It replaces the home-page newsletter popup during opening week, because
- * two popups at once would be too much; the signup form posts to the same Formspree list.
+ * two popups at once would be too much; the signup form posts to the same place.
  */
 import { BUSINESS, has, hoursSummary, openingDayReached, openingDateWeekday } from '../config';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');

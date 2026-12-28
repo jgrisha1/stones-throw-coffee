@@ -8,7 +8,7 @@ import { BUSINESS, fullAddress, has } from '../config';
 // works today (see src/config.ts and the forms). It is NOT legal advice.
 //   • Have someone (ideally counsel) review it for your jurisdiction (TN/US).
 //   • Providers named below match what is switched on right now:
-//       - Forms + email signups → Formspree (config.formspreeEndpoint / newsletterAction)
+//       - Forms + email signups → Cloudflare Pages Function, then Fastmail (server/form.js)
 //       - Hosting + analytics   → Cloudflare Pages + Cloudflare Web Analytics
 //       - Maps                  → Google Maps embed (Visit page, loads automatically)
 //     If the email list moves to a mailing tool (e.g. Buttondown), name it in
@@ -16,7 +16,7 @@ import { BUSINESS, fullAddress, has } from '../config';
 //   • Update lastUpdated whenever you change this page.
 // ─────────────────────────────────────────────────────────────────────────
 
-const lastUpdated = 'November 11, 2026';
+const lastUpdated = 'December 28, 2026';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
@@ -85,9 +85,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <ul>
         <li>
           <strong>Forms &amp; email signups.</strong>
-          <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Formspree</a>
-          receives what you submit through our sign-up, contact, and booking forms, filters out spam,
-          and passes it along to our inbox. It may also keep a copy in our account there.
+          What you submit through our sign-up, contact, and booking forms passes through our website
+          host, Cloudflare, and arrives as an email in our inbox at
+          <a href="https://www.fastmail.com/policies/privacy/" target="_blank" rel="noopener noreferrer">Fastmail</a>,
+          our email provider. We also keep our email list in our contacts there.
         </li>
         <li>
           <strong>Website hosting &amp; analytics.</strong>

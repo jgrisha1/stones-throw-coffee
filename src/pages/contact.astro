@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { BUSINESS, has } from '../config';
 
-const formReady = has(BUSINESS.formspreeEndpoint);
+const formReady = has(BUSINESS.formEndpoint);
 const socials = [
   { label: 'Instagram', url: BUSINESS.social.instagram },
   { label: 'Facebook', url: BUSINESS.social.facebook },
@@ -34,7 +34,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
       {
         formReady ? (
-          <form class="stack" action={BUSINESS.formspreeEndpoint} method="POST" data-ajax-form data-success="Thanks! Your message is on its way. We'll reply by email.">
+          <form class="stack" action={BUSINESS.formEndpoint} method="POST" data-ajax-form data-error={`Something went wrong. Please email ${BUSINESS.email}.`} data-success="Thanks! Your message is on its way. We'll reply by email.">
             <label>
               Your name
               <input type="text" name="name" required autocomplete="name" />
@@ -59,13 +59,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               <textarea name="message" rows="6" required />
             </label>
             <input type="hidden" name="_subject" value="Website contact: Stone's Throw Coffee" />
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
             <button class="btn btn--clay" type="submit">
               Send message
             </button>
           </form>
         ) : (
           <div class="card" style="max-width: 38rem;">
-            {/* TODO: set formspreeEndpoint in src/config.ts to activate the contact form */}
+            {/* TODO: set formEndpoint in src/config.ts to activate the contact form */}
             <h3>Reach us directly</h3>
             <ul style="list-style:none; padding:0; margin:0;">
               {has(BUSINESS.email) && (

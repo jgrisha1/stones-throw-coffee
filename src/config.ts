@@ -47,7 +47,7 @@ export const BUSINESS = {
   // phoneDisplay is what humans see.
   phone: '', // e.g. '+18655551234'
   phoneDisplay: '', // e.g. '(865) 555-1234'
-  email: 'contact@stonesthrowknoxville.com', // public address; forms still deliver through Formspree
+  email: 'contact@stonesthrowknoxville.com', // public address; website forms deliver here
 
   // --- Hours ---
   // 8am to 6pm every day except Tuesday (closed). Shown on the site now, but only emitted
@@ -104,15 +104,12 @@ export const BUSINESS = {
   googleBusinessProfile: 'https://maps.google.com/?cid=9070852357310786264',
 
   // --- Integrations ---
-  // Formspree form "Stone's Throw Coffee - Email Signup" (separate from the
-  // Jonathan's-website form). Submissions are collected in Formspree AND
-  // emailed to stonesthrowcoffeeco@gmail.com once that address is verified as
-  // the form's recipient. Powers the Contact/Booking + artist-application forms.
-  formspreeEndpoint: 'https://formspree.io/f/mnpazbaz',
-  // Email-signup band posts to the same Formspree form (one form = one shared
-  // 50/mo free quota); a hidden _subject line keeps signups distinct from
-  // contact messages in the inbox.
-  newsletterAction: 'https://formspree.io/f/mnpazbaz',
+  // Every form posts to functions/api/form.js, which emails it to contact@ through
+  // Fastmail. Needs the FASTMAIL_APP_PASSWORD secret in the Cloudflare Pages project.
+  // Powers the Contact/Booking and artist-application forms.
+  formEndpoint: '/api/form',
+  // Email sign-ups go the same way; a hidden _subject line tells them apart in the inbox.
+  newsletterAction: '/api/form',
   // TODO: Cloudflare Web Analytics token (Cloudflare dashboard -> Web Analytics).
   // Privacy-friendly, free, no cookie banner needed.
   cloudflareAnalyticsToken: '',

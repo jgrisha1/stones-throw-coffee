@@ -27,8 +27,8 @@ Almost everything that still needs a human decision lives in **one file**:
 - [ ] **Opening date** — the tentative September 1, 2026 date has passed; set `openingDate` once the build-out timeline is firm
 - [x] **GPS coordinates** — 35.94103, -83.91029 (replace with the Google pin if it differs)
 - [ ] **Remaining social URLs** — Facebook and Instagram are configured; add Threads when ready
-- [x] **Formspree endpoint** — connected; newsletter, Contact, and artist-application forms
-      share one form and its 50/month free quota (upgrade or split before launch traffic)
+- [x] **Forms** — newsletter, Contact, and artist-application forms post to `/api/form`
+      (`server/form.js`), which emails them through Fastmail (secret `FASTMAIL_APP_PASSWORD`)
 - [ ] **Newsletter action URL** — activates the email signup bands
       (free at buttondown.com)
 - [ ] **Cloudflare Web Analytics token** — privacy-friendly analytics
