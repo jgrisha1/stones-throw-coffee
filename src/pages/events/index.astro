@@ -5,6 +5,7 @@ import EmailSignup from '../../components/EmailSignup.astro';
 import CommunityEventCard from '../../components/CommunityEventCard.astro';
 import { COMMUNITY_EVENTS } from '../../data/community-events';
 import { holidayClosingNote } from '../../config';
+import { eventEnds } from '../../data/eventTime';
 
 // how many community cards show before the "See more" fold
 const AROUND_VISIBLE = 3;
@@ -24,10 +25,10 @@ const aroundKnoxville = COMMUNITY_EVENTS.filter((e) => new Date(e.end) >= now).s
 );
 const all = await getCollection('events', ({ data }) => !data.draft);
 const upcoming = all
-  .filter((e) => e.data.start >= now)
+  .filter((e) => eventEnds(e.data) >= now)
   .sort((a, b) => a.data.start.valueOf() - b.data.start.valueOf());
 const past = all
-  .filter((e) => e.data.start < now)
+  .filter((e) => eventEnds(e.data) < now)
   .sort((a, b) => b.data.start.valueOf() - a.data.start.valueOf())
   .slice(0, 6);
 
@@ -79,9 +80,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/,'');
       <h2 id="upcoming">Upcoming events</h2>
       {
         upcoming.length > 0 ? (
-          <ul class="event-list">
+          <ul class="event-list" data-live-list="0" data-live-empty="upcoming-empty">
             {upcoming.map((event) => (
-              <li>
+              <li data-ends={eventEnds(event.data).toISOString()}>
                 <a class="event-row" href={`${base}/events/${event.id}/`}>
                   <span class="event-row__date" aria-hidden="true">
                     <span class="event-row__month">{fmtMonth(event.data.start)}</span>
@@ -104,6 +105,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/,'');
           <p>New dates are being added. Check back soon, or join the email list below.</p>
         )
       }
+
+      {upcoming.length > 0 && (
+        <p id="upcoming-empty" hidden>New dates are being added. Check back soon, or join the email list below.</p>
+      )}
 
       <div class="weekly-events" id="weekly">
         <h2>Regular events at Stone&rsquo;s Throw</h2>

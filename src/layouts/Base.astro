@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieNotice from '../components/CookieNotice.astro';
 import AjaxForms from '../components/AjaxForms.astro';
+import LiveEventLists from '../components/LiveEventLists.astro';
 import OpeningPopup from '../components/OpeningPopup.astro';
 import SpecialsPopup from '../components/SpecialsPopup.astro';
 import { openingAnnouncementActive } from '../config';
@@ -229,6 +230,7 @@ const schemaBlocks = [localBusiness, ...breadcrumbSchema, ...jsonLd];
     <Footer />
     <CookieNotice />
     <AjaxForms />
+    <LiveEventLists />
     {openingAnnouncementActive() && <OpeningPopup />}
     {!openingAnnouncementActive() && !noindex && !Astro.url.pathname.startsWith(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/menu`) && <SpecialsPopup always={Astro.url.pathname === `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`} />}
     <script is:inline>

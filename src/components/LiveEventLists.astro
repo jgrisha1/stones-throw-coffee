@@ -1,0 +1,37 @@
+---
+/**
+ * Keeps lists of upcoming events current between site builds. Any element with
+ * `data-live-list="N"` has its `data-ends` children removed once they are over, and shows the
+ * first N of what is left (0 means all). Render a few extra with `hidden` so there is something
+ * to move up. When nothing is left, the list hides, along with its `data-live-section` wrapper,
+ * or the element named in `data-live-empty` is shown.
+ */
+---
+
+<script is:inline>
+  (function () {
+    function refresh() {
+      var lists = document.querySelectorAll('[data-live-list]');
+      for (var i = 0; i < lists.length; i++) {
+        var list = lists[i];
+        var max = Number(list.getAttribute('data-live-list')) || Infinity;
+        var items = list.querySelectorAll(':scope > [data-ends]');
+        var left = 0;
+        for (var j = 0; j < items.length; j++) {
+          if (Date.parse(items[j].getAttribute('data-ends')) < Date.now()) items[j].remove();
+          else items[j].hidden = ++left > max;
+        }
+        if (left) continue;
+        var section = list.closest('[data-live-section]');
+        if (section) section.hidden = true;
+        else list.hidden = true;
+        var empty = document.getElementById(list.getAttribute('data-live-empty'));
+        if (empty) empty.hidden = false;
+      }
+    }
+    refresh();
+    // A tab left open, or restored with the back button, gets checked again.
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
+    window.addEventListener('pageshow', refresh);
+  })();
+</script>

@@ -1,4 +1,5 @@
 ---
+import { eventEnds } from '../../data/eventTime';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import sharp from 'sharp';
@@ -104,14 +105,14 @@ if (image) {
 const now = new Date();
 // Each upcoming event links to the next three after it (wrapping around), so every upcoming
 // event page gets inbound links from its neighbors. Past events link to the soonest three.
-const upcomingAll = (await getCollection('events', ({ data }) => !data.draft && data.start >= now)).sort(
+const upcomingAll = (await getCollection('events', ({ data }) => !data.draft && eventEnds(data) >= now)).sort(
   (a, b) => a.data.start.valueOf() - b.data.start.valueOf(),
 );
 const myIndex = upcomingAll.findIndex((e) => e.id === event.id);
 const moreEvents =
   myIndex >= 0
-    ? Array.from({ length: Math.min(3, upcomingAll.length - 1) }, (_, k) => upcomingAll[(myIndex + 1 + k) % upcomingAll.length])
-    : upcomingAll.slice(0, 3);
+    ? Array.from({ length: Math.min(12, upcomingAll.length - 1) }, (_, k) => upcomingAll[(myIndex + 1 + k) % upcomingAll.length])
+    : upcomingAll.slice(0, 12);
 const fmtShortDate = (d: Date) =>
   d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/New_York' });
 ---
@@ -183,18 +184,18 @@ const fmtShortDate = (d: Date) =>
 
       {
         moreEvents.length > 0 && (
-          <>
+          <div data-live-section>
             <h2>Also coming up</h2>
-            <div class="grid">
-              {moreEvents.map((e) => (
-                <a class="card event-card" href={`${base}/events/${e.id}/`}>
+            <div class="grid" data-live-list="3">
+              {moreEvents.map((e, i) => (
+                <a class="card event-card" href={`${base}/events/${e.id}/`} data-ends={eventEnds(e.data).toISOString()} hidden={i >= 3}>
                   <time datetime={e.data.start.toISOString()}>{fmtShortDate(e.data.start)}</time>
                   <h3>{e.data.title}</h3>
                   <p>{e.data.description}</p>
                 </a>
               ))}
             </div>
-          </>
+          </div>
         )
       }
       <p>

@@ -1322,6 +1322,13 @@ main:has(> section.section--pine:last-of-type) + .site-footer {
   margin-bottom: var(--space-2);
 }
 
+/* Event lists hide finished items in the browser; grid and flex would beat [hidden]. */
+[data-live-list][hidden],
+[data-live-list] > [hidden],
+[data-live-section][hidden] {
+  display: none !important;
+}
+
 /* --- inline form status --- */
 /* A form that submitted in the background is hidden (display:grid/flex would beat [hidden]). */
 form[hidden] {
