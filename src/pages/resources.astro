@@ -3,6 +3,26 @@ import Base from '../layouts/Base.astro';
 import { BUSINESS } from '../config';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
+// The Witch's Pantry: list from the shop's flyer, posted December 30, 2026
+// (instagram.com/p/Dhk6oLJjldT).
+const pantryNeeds = [
+  'Canned goods',
+  'Canned or packet meat',
+  'Instant meals',
+  'Ready-to-eat foods (protein bars, cracker packs, dried meats or fruits)',
+  'Allergy-conscious options (peanut free and others)',
+  'Shelf-stable milk',
+  'Hand warmers',
+  'Travel-sized hygiene items',
+  'Alcohol-free body wipes',
+  'Socks and underwear',
+  'Hand sanitizer',
+  'Tarps',
+  'Lighters and butane cans',
+  'Bungee cords and rope',
+  'Tents and sleeping bags',
+];
+
 interface Resource {
   name: string;
   url: string;
@@ -196,6 +216,28 @@ const categories: Category[] = [
           </li>
         </ul>
       </aside>
+
+      <section class="callout pantry" id="pantry" aria-labelledby="pantry-heading">
+        <h2 id="pantry-heading">The Witch&rsquo;s Pantry</h2>
+        <p>
+          We now have a permanent pantry in the shop. Take what you need, or donate if you are able.
+        </p>
+        <p>
+          Two local groups,
+          <a href="https://www.instagram.com/uateknoxtn/" target="_blank" rel="noopener noreferrer">United
+          Against the Elites</a> and
+          <a href="https://www.instagram.com/knoxneeds/" target="_blank" rel="noopener noreferrer">Knox
+          Needs</a>, pick up from the pantry and get food directly to neighbors in need.
+        </p>
+        <h3>Most needed, but anything helps</h3>
+        <ul class="pantry__list">
+          {pantryNeeds.map((item) => <li>{item}</li>)}
+        </ul>
+        <p>
+          <strong>Non-perishable items only, please.</strong> We don&rsquo;t have a fridge for the
+          pantry at this time.
+        </p>
+      </section>
 
       {
         categories.map((cat) => (

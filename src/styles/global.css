@@ -708,6 +708,29 @@ main > .section:first-child {
 .callout--crisis li + li {
   margin-top: 0.6rem;
 }
+.pantry {
+  background: #fffdf6;
+  border: 1px solid var(--line);
+}
+.pantry h2 {
+  margin-top: 0;
+  font-size: 1.3rem;
+  color: var(--green-deep);
+}
+.pantry h3 {
+  font-size: 1.05rem;
+}
+.pantry__list {
+  text-align: left;
+  columns: 2;
+  column-gap: var(--space-3);
+}
+.pantry__list li {
+  break-inside: avoid;
+}
+@media (max-width: 560px) {
+  .pantry__list { columns: 1; }
+}
 
 .resource-group {
   margin-top: var(--space-4);
