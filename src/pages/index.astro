@@ -7,7 +7,7 @@ import { SPECIALS } from '../data/menu';
 import { eventEnds } from '../data/eventTime';
 import MoonDivider from '../components/MoonDivider.astro';
 import PhotoStrip from '../components/PhotoStrip.astro';
-import { BUSINESS, fullAddress, hasStreetAddress, hoursDisplay, hoursNote, hoursSummary, isOpen, openingAnnouncementActive, openingDateShort, openingDateWeekday } from '../config';
+import { BUSINESS, fullAddress, hasStreetAddress, HOLIDAY_NOTE_ENDS, hoursDisplay, hoursNote, hoursSummary, isOpen, openingAnnouncementActive, openingDateShort, openingDateWeekday } from '../config';
 
 const hours = hoursDisplay();
 const hasLocation = hasStreetAddress();
@@ -292,7 +292,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/,'');
             hours.length ? (
               <>
                 <ul>{hours.map((line) => <li>{line}</li>)}</ul>
-                {hoursNote() && <p class="menu-item__desc">{hoursNote()}</p>}
+                {hoursNote() && <p data-hide-after={HOLIDAY_NOTE_ENDS} class="menu-item__desc">{hoursNote()}</p>}
               </>
             ) : (
               <p>Hours coming soon. We&rsquo;ll post them here and on Google before we open.</p>

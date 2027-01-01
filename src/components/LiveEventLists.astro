@@ -5,12 +5,17 @@
  * first N of what is left (0 means all). Render a few extra with `hidden` so there is something
  * to move up. When nothing is left, the list hides, along with its `data-live-section` wrapper,
  * or the element named in `data-live-empty` is shown.
+ * Any element with `data-hide-after="<ISO time>"` is hidden once that time has passed.
  */
 ---
 
 <script is:inline>
   (function () {
     function refresh() {
+      var notes = document.querySelectorAll('[data-hide-after]');
+      for (var n = 0; n < notes.length; n++) {
+        if (Date.parse(notes[n].getAttribute('data-hide-after')) < Date.now()) notes[n].hidden = true;
+      }
       var lists = document.querySelectorAll('[data-live-list]');
       for (var i = 0; i < lists.length; i++) {
         var list = lists[i];

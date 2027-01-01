@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import EmailSignup from '../components/EmailSignup.astro';
 import { NEARBY } from '../data/nearby';
-import { BUSINESS, fullAddress, has, hasStreetAddress, hoursDisplay, hoursNote, isOpen, openingDateWeekday } from '../config';
+import { BUSINESS, fullAddress, has, hasStreetAddress, HOLIDAY_NOTE_ENDS, hoursDisplay, hoursNote, isOpen, openingDateWeekday } from '../config';
 
 const hours = hoursDisplay();
 const hasLocation = hasStreetAddress();
@@ -135,7 +135,7 @@ const faqSchema = {
                     <li>{line}</li>
                   ))}
                 </ul>
-                {hoursNote() && <p class="menu-item__desc" style="margin-top: var(--space-1);">{hoursNote()}</p>}
+                {hoursNote() && <p data-hide-after={HOLIDAY_NOTE_ENDS} class="menu-item__desc" style="margin-top: var(--space-1);">{hoursNote()}</p>}
                 <p class="menu-item__desc" style="margin-top: var(--space-1);">We take cash, card, and tap to pay.</p>
               </>
             ) : (

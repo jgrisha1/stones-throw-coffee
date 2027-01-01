@@ -206,14 +206,11 @@ export const hoursSummary = (): string => {
   return closedDays.length ? `${span}, closed ${closedDays.map((d) => `${d}s`).join(' and ')}` : `${span} daily`;
 };
 
-/** Holiday hours notice, shown with the hours until they pass. Remove after Jan 1, 2027. */
-export const holidayClosingNote = (): string => {
-  const now = new Date();
-  const newYear = 'Late opening January 1: 10am to 6pm.';
-  if (now < new Date('2026-12-26T00:00:00-05:00'))
-    return `Holiday closing: December 20 to December 25. We reopen December 26. ${newYear}`;
-  return now < new Date('2027-01-02T00:00:00-05:00') ? newYear : '';
-};
+/** Holiday hours notice, shown with the hours until HOLIDAY_NOTE_ENDS. The pages also hide it in
+ *  the browser after that moment (data-hide-after), so it clears without a new build. */
+export const HOLIDAY_NOTE_ENDS = '2027-01-02T00:00:00-05:00';
+export const holidayClosingNote = (): string =>
+  new Date() < new Date(HOLIDAY_NOTE_ENDS) ? 'Late opening January 1: 10am to 6pm.' : '';
 
 /** One shared note shown wherever hours appear, so hours never read as "open now" before opening.
  *  Empty once the shop is open (callers hide it). */

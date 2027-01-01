@@ -58,17 +58,6 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
     end: '2027-01-01T23:59:00-05:00',
   },
   {
-    title: 'New Year’s Eve at the Sunsphere',
-    when: 'Thursday, December 31, 9 PM to 12:15 AM',
-    where: 'Festival Lawn at World’s Fair Park',
-    blurb:
-      'An alcohol-free, family-friendly night with food trucks, live music, a silent disco, and a ball drop from the Sunsphere at midnight.',
-    url: 'https://www.knoxvilletn.gov/1007/New-Years-Eve-at-the-Sunsphere',
-    linkLabel: 'City of Knoxville',
-    start: '2026-12-31T21:00:00-05:00',
-    end: '2027-01-01T00:15:00-05:00',
-  },
-  {
     title: 'Market Square Farmers Market',
     when: 'Saturdays through March, 10 AM to 2 PM (back January 9, 2027)',
     where: 'Market Square',
@@ -102,14 +91,13 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
   },
   {
     title: 'Sunset at the Sunsphere',
-    when: 'First Fridays, November to March (check the organizer for dates)',
-    where: 'Sunsphere Observation Deck',
-    blurb:
-      'Watch the sunset over Knoxville from the observation deck, with refreshments and a featured local maker. Times vary with sunset.',
-    url: 'https://sunspheresunsets.com/',
-    linkLabel: 'SunsphereSunsets.com',
-    start: '2027-01-08T00:00:00-05:00',
-    end: '2027-03-05T23:59:00-05:00',
+    when: 'Fridays: January 8 at 5 PM, February 5 at 5:30 PM, and March 5 at 6 PM',
+    where: 'Sunsphere Observation Deck, 810 Clinch Avenue',
+    blurb: 'Watch the sunset over Knoxville from the observation deck, with refreshments. Each one lasts an hour.',
+    url: 'https://shop.visitknoxville.com/products/sunsphere-sunset',
+    linkLabel: 'Visit Knoxville',
+    start: '2027-01-08T17:00:00-05:00',
+    end: '2027-03-05T19:00:00-05:00',
   },
   {
     title: 'Mighty Musical Monday',
