@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import { BUSINESS, has } from '../config';
+
+const formReady = has(BUSINESS.formEndpoint);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Base
+  title="Vendor Waitlist | Stone's Throw Coffee Knoxville"
+  description="Sell your work at Stone's Throw Coffee in South Knoxville. Join the vendor waitlist and we'll email you when a spot opens in the shop."
+>
+  <section class="section">
+    <div class="wrap">
+      <div class="media-banner" aria-hidden="true" style={`background-image: linear-gradient(rgba(20,58,0,0.28), rgba(20,58,0,0.2)), url('${base}/images/shop-makers-shelf.webp');`}></div>
+      <p class="eyebrow">Sell with us</p>
+      <h1>Vendor Waitlist</h1>
+      <p class="lede">
+        Want to sell your work in the shop? Add your name to the list and we&rsquo;ll email you
+        when a spot opens.
+      </p>
+
+      <h2>How it works</h2>
+      <ul>
+        <li>We plan to rotate at least a couple of vendors every two months.</li>
+        <li>Fill out the form below to join the list. It goes straight to our inbox.</li>
+        <li>When a spot opens that could suit your work, we&rsquo;ll email you to talk details.</li>
+      </ul>
+      <p>Joining the list doesn&rsquo;t guarantee a spot, and you can ask us to take you off it any time.</p>
+
+      <h2 id="join">Join the waitlist</h2>
+      {
+        formReady ? (
+          <form class="stack" action={BUSINESS.formEndpoint} method="POST" data-ajax-form data-error={`Something went wrong. Please email ${BUSINESS.email}.`} data-success="Thanks! You're on the vendor waitlist. We'll email you when a spot opens that could suit your work.">
+            <label>
+              Your name
+              <input type="text" name="name" required autocomplete="name" />
+            </label>
+            <label>
+              Business or shop name
+              <input type="text" name="business" required autocomplete="organization" />
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" required autocomplete="email" />
+            </label>
+            <label>
+              Website or Instagram (optional)
+              <input type="text" name="link" />
+            </label>
+            <label>
+              What do you make or sell?
+              <textarea name="sells" rows="4" required />
+            </label>
+            <label>
+              What kind of space would you need?
+              <select name="space" required>
+                <option value="">Choose one</option>
+                <option>Shelf or table space</option>
+                <option>Wall space</option>
+                <option>Clothing rack or floor space</option>
+                <option>Not sure yet</option>
+              </select>
+            </label>
+            <label>
+              When could you start?
+              <input type="text" name="start" required />
+            </label>
+            <label>
+              Anything else we should know? (optional)
+              <textarea name="message" rows="3" />
+            </label>
+            <input type="hidden" name="_subject" value="Vendor waitlist sign-up" />
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+            <button class="btn btn--clay" type="submit">
+              Join the waitlist
+            </button>
+          </form>
+        ) : (
+          <p>Email us at <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a> to join the list.</p>
+        )
+      }
+
+      <p>
+        Looking to show art, read, or perform instead? <a href={`${base}/art-and-authors/#apply`}>Apply to be featured</a>.
+      </p>
+    </div>
+  </section>
+</Base>
