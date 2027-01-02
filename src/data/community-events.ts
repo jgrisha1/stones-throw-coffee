@@ -118,4 +118,26 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
     start: '2027-02-05T00:00:00-05:00',
     end: '2027-02-07T23:59:00-05:00',
   },
+  {
+    title: 'Lunar New Year Storytime',
+    when: 'Sunday, February 7, 2027, 1 to 2 PM',
+    where: 'Tennessee Valley Unitarian Universalist Church, 2931 Kingston Pike',
+    blurb:
+      'Lunar New Year and spring stories for all ages, with optional crafts and activities after, from the Children’s Diversity and Justice Library.',
+    url: 'https://www.cdjlibrary.org/events',
+    linkLabel: 'Children’s Diversity and Justice Library',
+    start: '2027-02-07T13:00:00-05:00',
+    end: '2027-02-07T14:00:00-05:00',
+  },
+  {
+    title: 'Let It Shine: The American Civil Rights Movement',
+    when: 'Thursday, February 25, 2027, 2 PM',
+    where: 'Farragut Community Center, 239 Jamestown Boulevard',
+    blurb:
+      'A family-friendly play for Black History Month, hosted by the Farragut Museum. Recommended for third graders through adults.',
+    url: 'https://www.visitknoxville.com/event/let-it-shine%3a-the-american-civil-rights-movement/37285/',
+    linkLabel: 'Visit Knoxville',
+    start: '2027-02-25T14:00:00-05:00',
+    end: '2027-02-25T16:00:00-05:00',
+  },
 ];
