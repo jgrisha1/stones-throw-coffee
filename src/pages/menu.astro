@@ -55,7 +55,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/,'');
         SPECIALS.length > 0 && (
           <div class="menu-section">
             <h2 id="specials">Specials</h2>
-            <p class="menu-section__note">Limited-time drinks from our specials board, each paired with an intention for the new year.</p>
+            <p class="menu-section__note">
+              Limited-time drinks from our specials board. This January, we&rsquo;re partnering with
+              the <a href="https://growfreetn.org/" rel="noopener">Community Coalition Against Human Trafficking</a>,
+              and the Choose Love Chai is named for their slogan. They offer shelter, housing,
+              therapy, and other services to survivors here in Knoxville.
+            </p>
             <ul style="list-style:none; padding:0; margin:0;">
               {SPECIALS.map((drink) => (
                 <li class="menu-item" style="flex-wrap: wrap;">

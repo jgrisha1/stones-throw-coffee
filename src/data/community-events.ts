@@ -47,17 +47,6 @@ export const COMMUNITY_EVENTS: CommunityEvent[] = [
     end: '2027-01-03T23:59:00-05:00',
   },
   {
-    title: 'Light Up Lakeshore',
-    when: 'Nightly through January 1, 2027',
-    where: 'Lakeshore Park, 5930 Lyons View Pike',
-    blurb:
-      'Holiday lights in the park to raise money for Lakeshore Park Conservancy.',
-    url: 'https://www.visitknoxville.com/event/light-up-lakeshore/36146/',
-    linkLabel: 'Visit Knoxville',
-    start: '2026-11-29T00:00:00-05:00',
-    end: '2027-01-01T23:59:00-05:00',
-  },
-  {
     title: 'Market Square Farmers Market',
     when: 'Saturdays through March, 10 AM to 2 PM (back January 9, 2027)',
     where: 'Market Square',

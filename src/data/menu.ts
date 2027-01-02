@@ -154,7 +154,7 @@ export const TEAS: { name: string; notes?: string }[] = [
 
 
 /**
- * Drinks from the shop's specials board (posted December 27, 2026). No prices
+ * Drinks from the shop's specials board (posted January 2, 2027). No prices
  * were posted. Shown on the Menu page and in the specials pop-up.
  *
  * When the board changes: update this list, SPECIALS_POSTED, and
@@ -162,11 +162,11 @@ export const TEAS: { name: string; notes?: string }[] = [
  * pop-up again to people who already closed it. Empty the list to remove both
  * the pop-up and the Menu section.
  */
-export const SPECIALS_POSTED = '2026-12-27';
+export const SPECIALS_POSTED = '2027-01-02';
 export const SPECIALS: { name: string; flavors: string }[] = [
   { name: 'I Am Protected', flavors: 'White chocolate, peppermint, and vanilla.' },
   { name: 'Money Comes to Me', flavors: 'Pumpkin, maple pancake, vanilla, and cinnamon powder.' },
-  { name: 'I Attract What I Need', flavors: 'Apple, spiced brown sugar, honey, and caramel.' },
+  { name: 'Choose Love Chai', flavors: 'Chai, cinnamon bun, vanilla, and cinnamon powder.' },
 ];
 
 export const formatPrice = (p: Price) =>

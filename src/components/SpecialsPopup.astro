@@ -38,7 +38,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </button>
         <img
           class="sp-photo"
-          src={`${base}/images/specials-board.webp`}
+          src={`${base}/images/specials-board.webp?v=${SPECIALS_POSTED}`}
           width="720"
           height="900"
           alt="Our hand-lettered chalkboard listing the three drink specials"
@@ -48,7 +48,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <div class="sp-body">
           <p class="sp-eyebrow">New drink specials</p>
           <h2 id="sp-title" class="sp-title">Pick your intention</h2>
-          <p class="sp-desc">Start the new year with a little intention in your cup.</p>
+          <p class="sp-desc">
+            Two drinks for the new year, and one named for our January partner, the
+            {' '}<a href="https://growfreetn.org/" rel="noopener">Community Coalition Against Human Trafficking</a>.
+          </p>
           <ul class="sp-list">
             {SPECIALS.map((drink) => (
               <li>
